@@ -69,7 +69,7 @@
     <v-container>
       <v-row class="ma-4">
         <v-col cols="auto">
-          <v-select v-model="year" :items="allYear" />
+          <v-select v-model="year" :items="allYear" min-width="128" />
         </v-col>
       </v-row>
 
