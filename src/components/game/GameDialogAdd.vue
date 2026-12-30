@@ -64,13 +64,6 @@
         </v-col>
 
         <v-col cols="12">
-          <v-textarea
-            v-model="game.description"
-            :label="$t('game.dialog.add.description')"
-          />
-        </v-col>
-
-        <v-col cols="12">
           <v-checkbox
             v-model="game.score"
             :hint="$t('game.dialog.add.score_hint')"
