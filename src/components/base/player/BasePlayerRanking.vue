@@ -13,7 +13,7 @@
   <BaseRanking :placement="placement" :subtitle="subtitle" :title="model.display_name">
 
     <template #avatar>
-      <BasePlayerAvatar :model-value="model" size="256" />
+      <BasePlayerAvatar :model-value="model" size="196" />
     </template>
 
   </BaseRanking>

@@ -19,6 +19,7 @@
 
 <style scoped>
   .v-btn {
-      outline: calc(var(--v-ranking-outline-width) / 2) solid var(--v-ranking-outline-color);
+    z-index: 1;
+    outline: calc(var(--v-ranking-outline-width) / 2) solid var(--v-ranking-outline-color);
   }
 </style>

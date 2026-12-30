@@ -4,6 +4,7 @@
     class="pa-4 ma-4"
     color="background"
     height="512"
+    min-width="256"
     rounded="xl"
     width="100%"
   />
