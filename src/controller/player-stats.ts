@@ -3,7 +3,8 @@ import { supabase } from '@/plugins/supabase'
 
 export function usePlayerStatsController () {
   async function getAllPlayerStats (): Promise<PlayerStats[]> {
-    const { error, data } = await supabase.from('player_stats').select('*')
+    const { error, data } = await supabase.from('player_stats')
+      .select('*')
 
     if (error) {
       console.error(error)
@@ -14,7 +15,10 @@ export function usePlayerStatsController () {
   }
 
   async function getPlayerStatsByPlayerId (player_id: string): Promise<PlayerStats | null> {
-    const { error, data } = await supabase.from('player_stats').select('*').eq('player_id', player_id).single()
+    const { error, data } = await supabase.from('player_stats')
+      .select('*')
+      .eq('player_id', player_id)
+      .single()
 
     if (error) {
       console.error(error)
@@ -25,7 +29,13 @@ export function usePlayerStatsController () {
   }
 
   async function getKingOfGamesPlayerStats (): Promise<PlayerStats | null> {
-    const { error, data } = await supabase.from('player_stats').select('*').order('winrate', { ascending: false }).order('games_won', { ascending: false }).limit(1)
+    const { error, data } = await supabase.from('player_stats')
+      .select('*')
+      .order('winrate', { ascending: false })
+      .order('avg_placement', { ascending: true })
+      .order('games_won', { ascending: false })
+      .order('games_played', { ascending: false })
+      .limit(1)
 
     if (error) {
       console.error(error)
@@ -35,8 +45,20 @@ export function usePlayerStatsController () {
     return data[0]
   }
 
-  async function getAllPlayerStatsMaxWinrate (): Promise<PlayerStats[]> {
-    const { error, data } = await supabase.from('player_stats').select('*').order('winrate', { ascending: false }).order('games_played', { ascending: false }).limit(3)
+  async function getAllPlayerStatsMaxWinrate (year?: number): Promise<PlayerStats[]> {
+    const query = year
+      ? supabase.from('player_yearly_stats')
+          .select('*')
+          .eq('year', year)
+          .order('winrate', { ascending: false })
+          .order('games_played', { ascending: false })
+      : supabase.from('player_stats')
+          .select('*')
+          .order('winrate', { ascending: false })
+          .order('games_played', { ascending: false })
+
+    const { error, data } = await query
+      .limit(3)
 
     if (error) {
       console.error(error)
@@ -46,8 +68,18 @@ export function usePlayerStatsController () {
     return data
   }
 
-  async function getAllPlayerStatsMaxGamesPlayed (): Promise<PlayerStats[]> {
-    const { error, data } = await supabase.from('player_stats').select('*').order('games_played', { ascending: false }).limit(3)
+  async function getAllPlayerStatsMaxGamesPlayed (year?: number): Promise<PlayerStats[]> {
+    const query = year
+      ? supabase.from('player_yearly_stats')
+          .select('*')
+          .eq('year', year)
+          .order('games_played', { ascending: false })
+      : supabase.from('player_stats')
+          .select('*')
+          .order('games_played', { ascending: false })
+
+    const { error, data } = await query
+      .limit(3)
 
     if (error) {
       console.error(error)
@@ -57,8 +89,20 @@ export function usePlayerStatsController () {
     return data
   }
 
-  async function getAllPlayerStatsMaxGamesWon (): Promise<PlayerStats[]> {
-    const { error, data } = await supabase.from('player_stats').select('*').order('games_won', { ascending: false }).limit(3)
+  async function getAllPlayerStatsMaxGamesWon (year?: number): Promise<PlayerStats[]> {
+    const query = year
+      ? supabase.from('player_yearly_stats')
+          .select('*')
+          .eq('year', year)
+          .order('games_won', { ascending: false })
+          .order('games_played', { ascending: false })
+      : supabase.from('player_stats')
+          .select('*')
+          .order('games_won', { ascending: false })
+          .order('games_played', { ascending: false })
+
+    const { error, data } = await query
+      .limit(3)
 
     if (error) {
       console.error(error)
@@ -68,8 +112,20 @@ export function usePlayerStatsController () {
     return data
   }
 
-  async function getAllPlayerStatsMaxAvgPlacement (): Promise<PlayerStats[]> {
-    const { error, data } = await supabase.from('player_stats').select('*').order('avg_placement', { ascending: true }).order('games_played', { ascending: false }).limit(3)
+  async function getAllPlayerStatsMaxAvgPlacement (year?: number): Promise<PlayerStats[]> {
+    const query = year
+      ? supabase.from('player_yearly_stats')
+          .select('*')
+          .eq('year', year)
+          .order('avg_placement', { ascending: true })
+          .order('games_played', { ascending: false })
+      : supabase.from('player_stats')
+          .select('*')
+          .order('avg_placement', { ascending: true })
+          .order('games_played', { ascending: false })
+
+    const { error, data } = await query
+      .limit(3)
 
     if (error) {
       console.error(error)

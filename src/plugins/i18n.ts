@@ -99,6 +99,7 @@ const messages = {
       },
     },
     ranking: {
+      year_all: 'All',
       max_winrate: 'Highest winrate',
       max_avg_placement: 'Highest average placement',
       max_games_won: 'Most won',
@@ -209,6 +210,7 @@ const messages = {
       },
     },
     ranking: {
+      year_all: 'Alle',
       max_winrate: 'Höchste Gewinnrate',
       max_avg_placement: 'Höchste Durchschnittsplatzierung',
       max_games_won: 'Meist gewonnen',

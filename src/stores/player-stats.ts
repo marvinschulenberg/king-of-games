@@ -51,11 +51,11 @@ export const usePlayerStatsStore = defineStore('player-stats', () => {
     }
   }
 
-  async function getAllPlayerStatsMaxWinrate (): Promise<PlayerStats[]> {
+  async function getAllPlayerStatsMaxWinrate (year?: number): Promise<PlayerStats[]> {
     try {
       loading.value = true
 
-      return await playerStatsController.getAllPlayerStatsMaxWinrate()
+      return await playerStatsController.getAllPlayerStatsMaxWinrate(year)
     } catch (error) {
       void error
       return []
@@ -64,11 +64,11 @@ export const usePlayerStatsStore = defineStore('player-stats', () => {
     }
   }
 
-  async function getAllPlayerStatsMaxGamesPlayed (): Promise<PlayerStats[]> {
+  async function getAllPlayerStatsMaxGamesPlayed (year?: number): Promise<PlayerStats[]> {
     try {
       loading.value = true
 
-      return await playerStatsController.getAllPlayerStatsMaxGamesPlayed()
+      return await playerStatsController.getAllPlayerStatsMaxGamesPlayed(year)
     } catch (error) {
       void error
       return []
@@ -77,11 +77,11 @@ export const usePlayerStatsStore = defineStore('player-stats', () => {
     }
   }
 
-  async function getAllPlayerStatsMaxGamesWon (): Promise<PlayerStats[]> {
+  async function getAllPlayerStatsMaxGamesWon (year?: number): Promise<PlayerStats[]> {
     try {
       loading.value = true
 
-      return await playerStatsController.getAllPlayerStatsMaxGamesWon()
+      return await playerStatsController.getAllPlayerStatsMaxGamesWon(year)
     } catch (error) {
       void error
       return []
@@ -90,11 +90,11 @@ export const usePlayerStatsStore = defineStore('player-stats', () => {
     }
   }
 
-  async function getAllPlayerStatsMaxAvgPlacement (): Promise<PlayerStats[]> {
+  async function getAllPlayerStatsMaxAvgPlacement (year?: number): Promise<PlayerStats[]> {
     try {
       loading.value = true
 
-      return await playerStatsController.getAllPlayerStatsMaxAvgPlacement()
+      return await playerStatsController.getAllPlayerStatsMaxAvgPlacement(year)
     } catch (error) {
       void error
       return []
