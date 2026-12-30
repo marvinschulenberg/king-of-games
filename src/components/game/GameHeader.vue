@@ -51,7 +51,6 @@
       elevation="0"
       height="256"
       scroll-behavior="hide"
-      scroll-threshold="1"
     >
       <template #image>
         <BaseGameImage :model-value="model" />
