@@ -15,27 +15,29 @@
 </script>
 
 <template>
-
   <v-row class="ma-4">
-    <v-col
-      v-for="item in model"
-      :key="item.id"
-      :cols="12"
-      :lg="mode === 'grid' ? 2 : 12"
-      :md="mode === 'grid' ? 4 : 12"
-      :sm="mode === 'grid' ? 6 : 12"
-    >
-      <slot :item="item" name="item" />
-    </v-col>
+    <v-slide-x-transition group>
+      <v-col
+        v-for="item in model"
+        :key="item.id"
+        :cols="12"
+        :lg="mode === 'grid' ? 2 : 12"
+        :md="mode === 'grid' ? 4 : 12"
+        :sm="mode === 'grid' ? 6 : 12"
+      >
+        <slot :item="item" name="item" />
+      </v-col>
 
-    <v-col
-      v-if="authenticated"
-      :cols="12"
-      :lg="mode === 'grid' ? 2 : 12"
-      :md="mode === 'grid' ? 4 : 12"
-      :sm="mode === 'grid' ? 6 : 12"
-    >
-      <slot name="add-item" />
-    </v-col>
+      <v-col
+        v-if="authenticated"
+        :key="-1"
+        :cols="12"
+        :lg="mode === 'grid' ? 2 : 12"
+        :md="mode === 'grid' ? 4 : 12"
+        :sm="mode === 'grid' ? 6 : 12"
+      >
+        <slot name="add-item" />
+      </v-col>
+    </v-slide-x-transition>
   </v-row>
 </template>
