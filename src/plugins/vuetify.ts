@@ -18,12 +18,15 @@ export default createVuetify({
   defaults: {
     VTextField: {
       variant: 'solo',
+      rounded: 'lg',
     },
     VSelect: {
       variant: 'solo',
+      rounded: 'lg',
     },
     VTextarea: {
       variant: 'solo',
+      rounded: 'lg',
     },
   },
 })
