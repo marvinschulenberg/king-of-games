@@ -51,6 +51,7 @@ export default defineConfig({
       },
     }),
   ],
+  base: 'https://github.com/marvinschulenberg/king-of-games',
   define: { 'process.env': {} },
   resolve: {
     alias: {
