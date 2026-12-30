@@ -32,6 +32,7 @@ declare module 'vue' {
     BaseRanking: typeof import('./components/base/ranking/BaseRanking.vue')['default']
     BaseRankingPlaceholder: typeof import('./components/base/ranking/BaseRankingPlaceholder.vue')['default']
     BaseRankingPlacement: typeof import('./components/base/ranking/BaseRankingPlacement.vue')['default']
+    BaseSeachInput: typeof import('./components/base/search/BaseSeachInput.vue')['default']
     BaseSubheader: typeof import('./components/base/subheader/BaseSubheader.vue')['default']
     GameAchievement: typeof import('./components/game/GameAchievement.vue')['default']
     GameDialogAdd: typeof import('./components/game/GameDialogAdd.vue')['default']

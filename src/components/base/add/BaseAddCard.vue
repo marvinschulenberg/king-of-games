@@ -1,6 +1,7 @@
 <script setup lang="ts">
   defineProps({
     size: { type: [Number, String], default: 256 },
+    stacked: { type: Boolean, default: true },
   })
 
 </script>
@@ -8,7 +9,7 @@
 <template>
   <v-card
     class="d-flex align-center justify-center "
-    :height="size"
+    :height="stacked ? size : Number(size) / 2"
     rounded="lg"
   >
 
