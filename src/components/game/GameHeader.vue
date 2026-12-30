@@ -56,7 +56,7 @@
       <template #image>
         <BaseGameImage :model-value="model" />
 
-        <BaseImageButton class="ma-4" @update:model-value="onUpdateImage" />
+        <BaseImageButton v-if="authenticated" class="ma-4" @update:model-value="onUpdateImage" />
       </template>
     </v-app-bar>
 
@@ -98,7 +98,7 @@
 
         </v-col>
 
-        <v-col cols="auto">
+        <v-col v-if="authenticated" cols="auto">
           <v-card-item>
             <GameSessionDialogAdd :game="model">
               <template #activator="{ props: activatorProps }">
