@@ -19,6 +19,9 @@ const messages = {
         placement: '#{count}',
         king_of_games: 'King of games',
       },
+      search_input: {
+        placeholder: 'Search...',
+      },
     },
     duration: {
       today: 'Today',
@@ -128,6 +131,9 @@ const messages = {
         winrate: '{count}% Gewinnrate',
         placement: '#{count}',
         king_of_games: 'Spielekönig',
+      },
+      search_input: {
+        placeholder: 'Suchen...',
       },
     },
     duration: {

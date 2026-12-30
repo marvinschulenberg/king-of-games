@@ -1,5 +1,6 @@
 export * from './array'
 export * from './date'
 export * from './duration'
+export * from './search'
 export * from './sort'
 export * from './validator'
