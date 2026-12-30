@@ -68,8 +68,10 @@
   <MainLayout>
     <v-container>
       <v-row class="ma-4">
+        <v-col />
+
         <v-col cols="auto">
-          <v-select v-model="year" :items="allYear" min-width="128" />
+          <v-select v-model="year" :items="allYear" />
         </v-col>
       </v-row>
 
