@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import type { Game, GameSession, GameSessionPlayer, Player } from '@/models'
   import { storeToRefs } from 'pinia'
-  import { useValidator } from '@/composables'
+  import { useDate, useValidator } from '@/composables'
   import { useGameSessionStore } from '@/stores/game-session'
   import { usePlayerStore } from '@/stores/player'
 
@@ -17,8 +17,9 @@
   const { loading: loadingGameSession } = storeToRefs(gameSessionStore)
 
   const validatorComposable = useValidator()
+  const dateComposable = useDate()
 
-  const gameSession = ref<GameSession>({ game_id: props.game.id } as GameSession)
+  const gameSession = ref<GameSession>({ game_id: props.game.id, played_at: dateComposable.toISODateString(new Date()) } as GameSession)
   const allGameSessionPlayer = ref<GameSessionPlayer[]>([])
   const allPlayers = computed(() => playerStore.findAll())
   const allSelectedPlayer = ref<Player[]>([])
@@ -43,7 +44,7 @@
   }
 
   function clear () {
-    gameSession.value = { game_id: props.game.id } as GameSession
+    gameSession.value = { game_id: props.game.id, played_at: dateComposable.toISODateString(new Date()) } as GameSession
     allGameSessionPlayer.value.length = 0
     allSelectedPlayer.value.length = 0
   }

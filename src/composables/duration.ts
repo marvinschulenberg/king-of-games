@@ -1,7 +1,9 @@
 import { useI18n } from 'vue-i18n'
+import { useDate } from './date'
 
 export function useDuration () {
   const { t } = useI18n()
+  const dateComposable = useDate()
 
   const seconds = 1000
   const minutes = seconds * 60
@@ -11,7 +13,7 @@ export function useDuration () {
   const months = weeks * 4
   const years = months * 12
 
-  const now = new Date().toISOString().slice(0, 10)
+  const now = dateComposable.toISODateString(new Date())
 
   function format (date: string): string {
     if (date === now) {
