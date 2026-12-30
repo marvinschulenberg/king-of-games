@@ -30,7 +30,7 @@
   }
 
   async function onClickLogin () {
-    if (!email.value || !password.value) return
+    if (!valid.value || !email.value || !password.value) return
 
     await authStore.login(email.value, password.value)
 
@@ -46,7 +46,7 @@
       <slot name="activator" v-bind="activatorProps" />
     </template>
 
-    <v-form v-model="valid">
+    <v-form v-model="valid" @keyup.enter="onClickLogin">
       <v-row>
         <v-col cols="12">
           <v-text-field
