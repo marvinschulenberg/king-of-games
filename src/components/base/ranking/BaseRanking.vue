@@ -54,12 +54,12 @@
 
 <style scoped>
   .v-card {
-      --v-ranking-outline-width: 8px;
-      outline: var(--v-ranking-outline-width) ridge var(--v-ranking-outline-color);
+    --v-ranking-outline-width: 8px;
+    outline: var(--v-ranking-outline-width) solid var(--v-ranking-outline-color);
   }
 
   .v-sheet {
     border-radius: 192px;
-    outline: calc(var(--v-ranking-outline-width) / 2) ridge var(--v-ranking-outline-color);
+    outline: calc(var(--v-ranking-outline-width) / 2) solid var(--v-ranking-outline-color);
   }
 </style>
