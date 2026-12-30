@@ -21,7 +21,7 @@
     <v-row no-gutters>
       <v-col :cols="stacked ? 12 : 'auto'">
         <v-card-item class="d-flex justify-center">
-          <BasePlayerAvatar :model-value="model" :size="Number(size) / 2" />
+          <BasePlayerAvatar class="text-display-small" :model-value="model" :size="Number(size) / 2" />
         </v-card-item>
       </v-col>
 

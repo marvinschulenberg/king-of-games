@@ -8,7 +8,7 @@
 <template>
   <v-chip :text="model.display_name">
     <template #prepend>
-      <BasePlayerAvatar :model-value="model" start />
+      <BasePlayerAvatar class="text-body-small" :model-value="model" start />
     </template>
   </v-chip>
 </template>

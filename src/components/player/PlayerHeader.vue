@@ -50,7 +50,7 @@
         <v-card-item>
           <div class="d-flex justify-center position-relative">
 
-            <BasePlayerAvatar :model-value="model" size="256" />
+            <BasePlayerAvatar class="text-display-large" :model-value="model" size="256" />
 
             <BaseImageButton v-if="authenticated" @update:model-value="onUpdateImage" />
           </div>

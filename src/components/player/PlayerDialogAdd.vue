@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import type { Player } from '@/models'
   import { storeToRefs } from 'pinia'
-  import { useValidator } from '@/composables'
+  import { useColor, useValidator } from '@/composables'
   import { usePlayerController } from '@/controller'
   import { usePlayerStore } from '@/stores/player'
 
@@ -11,13 +11,15 @@
   const { loading } = storeToRefs(playerStore)
 
   const playerController = usePlayerController()
+
+  const color = useColor()
   const validatorComposable = useValidator()
 
-  const player = ref<Player>({} as Player)
+  const player = ref<Player>({ color: color.random() } as Player)
   const valid = ref(false)
 
   function clear () {
-    player.value = {} as Player
+    player.value = { color: color.random() } as Player
   }
 
   function close () {

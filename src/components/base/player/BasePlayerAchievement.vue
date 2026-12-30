@@ -17,7 +17,7 @@
     </template>
 
     <template #avatar>
-      <BasePlayerAvatar :model-value="model" :size="avatarSize" />
+      <BasePlayerAvatar class="text-display-small" :model-value="model" :size="avatarSize" />
     </template>
 
   </BaseAchievement>
