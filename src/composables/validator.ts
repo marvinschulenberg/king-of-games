@@ -17,7 +17,7 @@ export function useValidator () {
 
   async function unique (value: Promise<any>): Promise<true | string> {
     try {
-      return !(await value) || t('validator.unqiue')
+      return !(await value) || t('validator.unique')
     } catch (error) {
       void error
       return true
