@@ -17,7 +17,7 @@
     rounded="lg"
     :to="`/player/${model.name}`"
   >
-    <v-row align="center" class="h-100" no-gutters>
+    <v-row align="center" :class="[{ 'h-100' : !stacked }]" no-gutters>
       <v-col :cols="stacked ? 12 : 'auto'">
         <v-card-item class="d-flex justify-center">
           <BasePlayerAvatar class="text-display-small" :model-value="model" :size="stacked ? 128 : 96" />
