@@ -71,7 +71,7 @@
         <v-col />
 
         <v-col cols="auto">
-          <v-select v-model="year" :items="allYear" />
+          <v-select v-model="year" hide-details :items="allYear" />
         </v-col>
       </v-row>
 

@@ -7,8 +7,8 @@
   <v-text-field
     v-model="model"
     append-inner-icon="mdi-magnify"
+    hide-details
     :placeholder="$t('base.search_input.placeholder')"
-    rounded="lg"
   >
     <template #append>
       <slot name="append" />
