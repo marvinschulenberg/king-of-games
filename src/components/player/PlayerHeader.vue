@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { Player } from '@/models'
   import { storeToRefs } from 'pinia'
+  import { useDisplay } from 'vuetify'
   import { useAuthStore } from '@/stores/auth'
   import { usePlayerStore } from '@/stores/player'
   import { usePlayerStatsStore } from '@/stores/player-stats'
@@ -19,6 +20,8 @@
 
   const displayName = ref(model.value.display_name)
   const edit = ref(false)
+
+  const { mobile } = useDisplay()
 
   async function onClickSave () {
     const temp: Player = {
@@ -45,21 +48,19 @@
 
 <template>
   <v-card class="mb-4" color="background" elevation="0">
-    <v-row no-gutters>
+    <v-row align="center" class="h-100" no-gutters>
       <v-col cols="12" lg="auto">
         <v-card-item>
           <div class="d-flex justify-center position-relative">
-
-            <BasePlayerAvatar class="text-display-large" :model-value="model" size="256" />
+            <BasePlayerAvatar class="text-display-medium text-lg-display-large" :model-value="model" :size="mobile ? 128 : 256" />
 
             <BaseImageButton v-if="authenticated" @update:model-value="onUpdateImage" />
           </div>
-
         </v-card-item>
       </v-col>
 
       <v-col>
-        <v-card-item class="d-flex align-center h-100">
+        <v-card-item>
           <v-card-subtitle>
             <template v-if="kingOfGames?.player_id === model.id">
               <v-icon class="mr-2" color="amber" icon="mdi-crown" />
@@ -69,7 +70,7 @@
 
           <v-text-field
             v-model="displayName"
-            class="text-display-large"
+            class="text-display-medium text-lg-display-large"
             density="compact"
             hide-details
             :readonly="!edit"

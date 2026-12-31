@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { Game } from '@/models'
   import { storeToRefs } from 'pinia'
+  import { useDisplay } from 'vuetify'
   import { useDuration } from '@/composables'
   import { useAuthStore } from '@/stores/auth'
   import { useGameStore } from '@/stores/game'
@@ -20,6 +21,8 @@
 
   const displayName = ref(model.value.display_name)
   const edit = ref(false)
+
+  const { mobile } = useDisplay()
 
   async function onClickSave () {
     const temp: Game = {
@@ -49,13 +52,13 @@
   <div>
     <v-app-bar
       elevation="0"
-      height="256"
+      :height="mobile ? 128 : 256"
       scroll-behavior="hide"
     >
       <template #image>
         <BaseGameImage :model-value="model" />
 
-        <BaseImageButton v-if="authenticated" class="ma-4" @update:model-value="onUpdateImage" />
+        <BaseImageButton v-if="authenticated" style="margin: 0.625rem 1rem;" @update:model-value="onUpdateImage" />
       </template>
     </v-app-bar>
 
@@ -65,13 +68,13 @@
       elevation="0"
     >
 
-      <v-row no-gutters>
+      <v-row align="center" class="h-100" no-gutters>
         <v-col>
           <v-card-item>
 
             <v-text-field
               v-model="displayName"
-              class="text-display-large"
+              class="text-display-medium text-lg-display-large"
               density="compact"
               hide-details
               :readonly="!edit"
@@ -97,8 +100,8 @@
 
         </v-col>
 
-        <v-col v-if="authenticated" cols="auto">
-          <v-card-item>
+        <v-col v-if="authenticated" :cols="mobile ? 12 : 'auto'">
+          <v-card-item class="justify-end">
             <GameSessionDialogAdd :game="model">
               <template #activator="{ props: activatorProps }">
                 <v-btn
