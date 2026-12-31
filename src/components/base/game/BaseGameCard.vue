@@ -5,7 +5,6 @@
   const model = defineModel<Game>({ required: true })
 
   defineProps({
-    size: { type: [Number, String], default: 256 },
     gameStats: { type: Object as PropType<GameStats>, default: undefined },
     stacked: { type: Boolean, default: true },
   })
@@ -16,17 +15,18 @@
 
 <template>
   <v-card
-    :height="stacked ? size : '100%'"
+    :height="stacked ? 256 : 128"
     rounded="lg"
     :to="`/game/${model.name}`"
   >
-    <v-row no-gutters>
-      <v-col>
+    <v-row align="center" class="h-100" no-gutters>
+      <v-col :cols="stacked ? 12 : 'auto'">
         <BaseGameImage
           class="align-end"
           :gradient="stacked ? 'to bottom, rgba(var(--v-theme-background),.1), rgba(var(--v-theme-background),1)' : undefined"
-          :height="stacked ? size : Number(size) / 2"
+          :height="stacked ? 256 : 128"
           :model-value="model"
+          :width="stacked ? undefined : 128"
         >
           <v-card-title v-if="stacked">
             <span class="mr-2">{{ model.display_name }}</span>
@@ -41,12 +41,8 @@
 
       <v-col
         v-if="!stacked"
-        cols="8"
-        lg="11"
-        md="10"
-        sm="9"
       >
-        <V-card-item class="h-100 d-flex align-center">
+        <V-card-item>
           <v-card-title>{{ model.display_name }}</v-card-title>
 
           <v-card-subtitle>

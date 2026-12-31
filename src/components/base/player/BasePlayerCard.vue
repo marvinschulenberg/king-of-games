@@ -6,7 +6,6 @@
   defineProps({
     playerStats: { type: Object as PropType<PlayerStats>, default: undefined },
     kingOfGames: { type: Boolean, default: false },
-    size: { type: [String, Number], default: 256 },
     stacked: { type: Boolean, default: false },
   })
 
@@ -14,19 +13,21 @@
 
 <template>
   <v-card
-    :height="stacked ? size : '100%'"
+    :height="stacked ? 256 : 128"
     rounded="lg"
     :to="`/player/${model.name}`"
   >
-    <v-row no-gutters>
+    <v-row align="center" class="h-100" no-gutters>
       <v-col :cols="stacked ? 12 : 'auto'">
         <v-card-item class="d-flex justify-center">
-          <BasePlayerAvatar class="text-display-small" :model-value="model" :size="Number(size) / 2" />
+          <BasePlayerAvatar class="text-display-small" :model-value="model" :size="stacked ? 128 : 96" />
         </v-card-item>
       </v-col>
 
-      <v-col :cols="stacked ? 12 : 6" :lg="stacked ? 12 : 10" :sm="stacked ? 12 : 8">
-        <v-card-item class="h-100 d-flex align-center">
+      <v-col
+        :cols="stacked ? 12 : undefined"
+      >
+        <v-card-item>
           <v-card-subtitle>
             <template v-if="kingOfGames">
               <v-icon class="mr-2" color="amber" icon="mdi-crown" />
