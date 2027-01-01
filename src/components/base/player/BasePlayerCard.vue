@@ -40,9 +40,9 @@
           </v-card-title>
 
           <v-card-subtitle v-if="playerStats">
-            <span v-if="playerStats.games_played" class="mr-2">{{ $t('base.player.games_played', playerStats.games_played) }}</span>
-            <span v-if="playerStats.games_won" class="mr-2">{{ $t('base.player.games_won', playerStats.games_won) }}</span>
-            <span v-if="playerStats.winrate" class="mr-2">{{ $t('base.player.winrate', playerStats.winrate * 100) }}</span>
+            <span class="mr-2">{{ $t('base.player.games_played', playerStats.games_played ?? 0) }}</span>
+            <span class="mr-2">{{ $t('base.player.games_won', playerStats.games_won ?? 0) }}</span>
+            <span class="mr-2">{{ $t('base.player.winrate', (playerStats.winrate ?? 0) * 100) }}</span>
             <span v-if="playerStats.avg_placement" class="mr-2">{{ $t('base.player.placement', playerStats.avg_placement) }}</span>
           </v-card-subtitle>
         </v-card-item>

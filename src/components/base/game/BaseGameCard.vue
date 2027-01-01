@@ -32,7 +32,7 @@
             <span class="mr-2">{{ model.display_name }}</span>
 
             <template v-if="gameStats">
-              <span v-if="gameStats.games_played" class="text-title-small text-medium-emphasis mr-2">{{ $t('base.game.games_played', gameStats.games_played) }}</span>
+              <span class="text-title-small text-medium-emphasis mr-2">{{ $t('base.game.games_played', gameStats.games_played ?? 0) }}</span>
               <span v-if="gameStats.latest_played_at" class="text-title-small text-medium-emphasis mr-2">{{ durationComposable.format(gameStats.latest_played_at) }}</span>
             </template>
           </v-card-title>
@@ -47,8 +47,8 @@
 
           <v-card-subtitle>
             <template v-if="gameStats">
-              <span v-if="gameStats.games_played" class="text-title-small text-medium-emphasis mr-2">{{ $t('base.game.games_played', gameStats.games_played) }}</span>
-              <span v-if="gameStats.latest_played_at" class="text-title-small text-medium-emphasis mr-2">{{ durationComposable.format(gameStats.latest_played_at) }}</span>
+              <span class="mr-2">{{ $t('base.game.games_played', gameStats.games_played ?? 0) }}</span>
+              <span v-if="gameStats.latest_played_at" class="mr-2">{{ durationComposable.format(gameStats.latest_played_at) }}</span>
             </template>
           </v-card-subtitle>
         </V-card-item>

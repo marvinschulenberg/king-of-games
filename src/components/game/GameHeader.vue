@@ -92,10 +92,10 @@
               </template>
             </v-text-field>
 
-            <v-card-subtitle v-if="gameStats">
-              <span v-if="gameStats.games_played" class="mr-2">{{ $t('base.game.games_played', gameStats.games_played) }}</span>
+            <template v-if="gameStats">
+              <span class="mr-2">{{ $t('base.game.games_played', gameStats.games_played ?? 0) }}</span>
               <span v-if="gameStats.latest_played_at" class="mr-2">{{ durationComposable.format(gameStats.latest_played_at) }}</span>
-            </v-card-subtitle>
+            </template>
           </v-card-item>
 
         </v-col>
